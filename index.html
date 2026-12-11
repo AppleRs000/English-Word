@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f8cff">
+<title>えいたんご たんけん</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",system-ui,sans-serif;background:linear-gradient(160deg,#eaf3ff,#fff4e6);color:#2b3a55;min-height:100vh}
+#app{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+header{text-align:center;margin:6px 0 10px}
+h1{margin:4px 0;font-size:26px}
+header p{margin:2px 0;color:#5a6b8c}
+button{font-family:inherit;cursor:pointer;border:none}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}
+.sw{background:#fff;border:2px solid #c9d6ee;border-radius:999px;padding:8px 14px;font-size:14px;color:#5a6b8c}
+.sw.on{background:#4f8cff;border-color:#4f8cff;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{background:#fff;border-radius:18px;padding:14px 8px;box-shadow:0 3px 0 #d5dff2;display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b3a55}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 #d5dff2}
+.te{font-size:38px}
+.tn{font-size:15px;font-weight:bold;text-align:center}
+.tc{font-size:12px;color:#7a8aa8}
+.tile.mix{grid-column:1/-1;background:linear-gradient(90deg,#ffd86b,#ff9ecb);box-shadow:0 3px 0 #e0b24a}
+.back{background:#fff;border:2px solid #c9d6ee;border-radius:12px;padding:8px 14px;font-size:14px;color:#5a6b8c;margin-bottom:6px}
+.modes{display:grid;gap:12px}
+.mode{border-radius:20px;padding:18px;text-align:left;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;gap:4px}
+.mode b{font-size:22px}
+.mode small{font-size:14px;opacity:.95}
+.m1{background:#4f8cff}.m2{background:#ff8a4f}.m3{background:#2fbf8f}.m4{background:#a56bff}
+.top{display:flex;justify-content:space-between;align-items:center}
+.cnt{font-weight:bold;color:#5a6b8c}
+.prog{height:10px;background:#dfe8f7;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.prog i{display:block;height:100%;background:#4f8cff;border-radius:99px;transition:width .3s}
+.card{background:#fff;border-radius:26px;box-shadow:0 5px 0 #d5dff2;padding:22px 10px;text-align:center;margin:8px 0 14px;min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.big{font-size:96px;line-height:1.1}
+.en{font-size:44px;font-weight:bold;margin:8px 0;word-break:break-word}
+.ja{font-size:24px;color:#5a6b8c}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.b1,.b2,.b3{border-radius:16px;padding:13px 18px;font-size:17px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.b1{background:#4f8cff;color:#fff}
+.b2{background:#fff;color:#4f8cff;border:2px solid #4f8cff}
+.b3{background:#2fbf8f;color:#fff}
+.b3.off{background:#fff;color:#2fbf8f;border:2px solid #2fbf8f}
+.speaker{background:#ff8a4f;color:#fff;border-radius:50%;width:110px;height:110px;font-size:50px;box-shadow:0 5px 0 #d96a31;margin:8px auto;display:block}
+.speaker.small{width:64px;height:64px;font-size:30px;box-shadow:0 3px 0 #d96a31}
+.q{text-align:center;font-size:18px;margin:6px 0}
+.choices{display:grid;gap:10px;margin:14px 0}
+.ch{background:#fff;border:3px solid #c9d6ee;border-radius:16px;padding:14px;font-size:20px;color:#2b3a55;text-align:left}
+.ch.ok{background:#d9f7e8;border-color:#2fbf8f}
+.ch.ng{background:#ffe0e0;border-color:#ff6b6b}
+.fb{text-align:center;font-size:22px;font-weight:bold;margin:10px 0;min-height:34px}
+.pat{text-align:center;font-size:34px;letter-spacing:6px;margin:8px 0;font-weight:bold;color:#5a6b8c;min-height:44px}
+.pat .sp{display:inline-block;width:14px}
+input[type=text]{width:100%;font-size:28px;padding:12px;border-radius:14px;border:3px solid #c9d6ee;text-align:center;font-family:inherit;outline:none}
+input[type=text]:focus{border-color:#4f8cff}
+.res{background:#fff;border-radius:24px;padding:20px;text-align:center;box-shadow:0 4px 0 #d5dff2}
+.score{font-size:56px;font-weight:bold;color:#4f8cff}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.miss button{background:#fff4f4;border:2px solid #ffb3b3;border-radius:12px;padding:8px 12px;font-size:15px;color:#2b3a55}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const RAW=`
+#どうぶつ|🐶
+dog|いぬ|🐶
+cat|ねこ|🐱
+rabbit|うさぎ|🐰
+mouse|ねずみ|🐭
+hamster|ハムスター|🐹
+bear|くま|🐻
+panda|パンダ|🐼
+koala|コアラ|🐨
+tiger|とら|🐯
+lion|ライオン|🦁
+cow|うし|🐮
+pig|ぶた|🐷
+horse|うま|🐴
+sheep|ひつじ|🐑
+goat|やぎ|🐐
+monkey|さる|🐵
+gorilla|ゴリラ|🦍
+elephant|ぞう|🐘
+giraffe|キリン|🦒
+zebra|しまうま|🦓
+hippo|カバ|🦛
+camel|ラクダ|🐫
+deer|しか|🦌
+fox|きつね|🦊
+wolf|おおかみ|🐺
+squirrel|りす|🐿️
+kangaroo|カンガルー|🦘
+bat|コウモリ|🦇
+hedgehog|ハリネズミ|🦔
+dinosaur|きょうりゅう|🦖
+dragon|りゅう|🐉
+unicorn|ユニコーン|🦄
+puppy|こいぬ|🐕
+kitten|こねこ|🐈
+chick|ひよこ|🐥
+pet|ペット|🐾
+otter|カワウソ|🦦
+boar|いのしし|🐗
+#いきもの（とり・むし・うみ）|🦋
+bird|とり|🐦
+eagle|わし|🦅
+owl|ふくろう|🦉
+parrot|オウム|🦜
+penguin|ペンギン|🐧
+swan|はくちょう|🦢
+duck|あひる|🦆
+chicken|にわとり|🐔
+flamingo|フラミンゴ|🦩
+peacock|くじゃく|🦚
+dove|はと|🕊️
+butterfly|ちょう|🦋
+bee|はち|🐝
+ant|あり|🐜
+ladybug|てんとうむし|🐞
+spider|くも|🕷️
+snail|かたつむり|🐌
+mosquito|か|🦟
+cricket|こおろぎ|🦗
+dragonfly|とんぼ|
+beetle|かぶとむし|
+insect|こんちゅう|🐛
+fish|さかな|🐟
+shark|サメ|🦈
+whale|くじら|🐳
+dolphin|イルカ|🐬
+octopus|たこ|🐙
+squid|いか|🦑
+crab|かに|🦀
+shrimp|えび|🦐
+turtle|かめ|🐢
+frog|かえる|🐸
+snake|へび|🐍
+crocodile|ワニ|🐊
+seal|アザラシ|🦭
+goldfish|きんぎょ|🐠
+shell|かいがら|🐚
+#たべもの|🍙
+rice|ごはん|🍚
+bread|パン|🍞
+noodles|めん|🍜
+spaghetti|スパゲッティ|🍝
+pizza|ピザ|🍕
+hamburger|ハンバーガー|🍔
+hot dog|ホットドッグ|🌭
+sandwich|サンドイッチ|🥪
+French fries|フライドポテト|🍟
+curry|カレー|🍛
+sushi|おすし|🍣
+soup|スープ|🍲
+salad|サラダ|🥗
+egg|たまご|🥚
+meat|にく|🍖
+beef|ぎゅうにく|🥩
+fried chicken|からあげ|🍗
+bacon|ベーコン|🥓
+ham|ハム|
+sausage|ソーセージ|🌭
+cheese|チーズ|🧀
+butter|バター|🧈
+omelet|オムレツ|🍳
+pancake|パンケーキ|🥞
+toast|トースト|🍞
+cereal|シリアル|🥣
+rice ball|おにぎり|🍙
+dumpling|ぎょうざ|🥟
+tofu|とうふ|
+breakfast|あさごはん|🍳
+lunch|ひるごはん|🍱
+dinner|ばんごはん|🍽️
+snack|おやつ|🍪
+meal|しょくじ|🍽️
+food|たべもの|🍴
+salt|しお|🧂
+sugar|さとう|
+honey|はちみつ|🍯
+#くだもの・やさい|🍎
+apple|りんご|🍎
+banana|バナナ|🍌
+tangerine|みかん|🍊
+grapes|ぶどう|🍇
+strawberry|いちご|🍓
+peach|もも|🍑
+pear|なし|🍐
+cherry|さくらんぼ|🍒
+melon|メロン|🍈
+watermelon|すいか|🍉
+lemon|レモン|🍋
+pineapple|パイナップル|🍍
+kiwi|キウイ|🥝
+mango|マンゴー|🥭
+coconut|ココナッツ|🥥
+chestnut|くり|🌰
+fruit|くだもの|🍎
+vegetable|やさい|🥦
+tomato|トマト|🍅
+potato|じゃがいも|🥔
+sweet potato|さつまいも|🍠
+carrot|にんじん|🥕
+onion|たまねぎ|🧅
+cucumber|きゅうり|🥒
+cabbage|キャベツ|🥬
+corn|とうもろこし|🌽
+pumpkin|かぼちゃ|🎃
+eggplant|なす|🍆
+green pepper|ピーマン|🫑
+broccoli|ブロッコリー|🥦
+garlic|にんにく|🧄
+mushroom|きのこ|🍄
+peanut|ピーナッツ|🥜
+#おかし・のみもの|🍰
+water|みず|💧
+milk|ぎゅうにゅう|🥛
+juice|ジュース|🧃
+tea|おちゃ|🍵
+coffee|コーヒー|☕
+cola|コーラ|🥤
+ice cream|アイスクリーム|🍦
+cake|ケーキ|🍰
+cookie|クッキー|🍪
+candy|あめ|🍬
+chocolate|チョコレート|🍫
+donut|ドーナツ|🍩
+pudding|プリン|🍮
+popcorn|ポップコーン|🍿
+pie|パイ|🥧
+cupcake|カップケーキ|🧁
+shaved ice|かきごおり|🍧
+#からだ|🧍
+body|からだ|🧍
+head|あたま|
+hair|かみのけ|
+face|かお|🙂
+eye|め|👁️
+ear|みみ|👂
+nose|はな|👃
+mouth|くち|👄
+tooth|は|🦷
+tongue|した|👅
+neck|くび|
+shoulder|かた|
+arm|うで|💪
+elbow|ひじ|
+hand|て|✋
+finger|ゆび|☝️
+thumb|おやゆび|👍
+nail|つめ|💅
+stomach|おなか|
+leg|あし|🦵
+knee|ひざ|
+foot|あし（さきのほう）|🦶
+heart|しんぞう|❤️
+brain|のう|🧠
+bone|ほね|🦴
+skin|はだ|
+#かぞく・ひと|👪
+family|かぞく|👪
+father|おとうさん|👨
+mother|おかあさん|👩
+brother|おにいさん・おとうと|👦
+sister|おねえさん・いもうと|👧
+grandfather|おじいさん|👴
+grandmother|おばあさん|👵
+uncle|おじさん|
+aunt|おばさん|
+baby|あかちゃん|👶
+boy|おとこのこ|👦
+girl|おんなのこ|👧
+man|おとこのひと|👨
+woman|おんなのひと|👩
+child|こども|🧒
+friend|ともだち|🧑‍🤝‍🧑
+classmate|クラスメイト|
+neighbor|ごきんじょさん|
+people|ひとびと|👥
+person|ひと|🧑
+king|おうさま|🤴
+queen|じょおうさま|👸
+princess|おひめさま|
+hero|ヒーロー|🦸
+ghost|おばけ|👻
+#しょくぎょう|🧑‍🏫
+teacher|せんせい|🧑‍🏫
+student|せいと・がくせい|🧑‍🎓
+doctor|いしゃ|🧑‍⚕️
+nurse|かんごし|
+dentist|はいしゃ|
+police officer|おまわりさん|👮
+firefighter|しょうぼうし|🧑‍🚒
+pilot|パイロット|🧑‍✈️
+astronaut|うちゅうひこうし|🧑‍🚀
+cook|りょうりにん|🧑‍🍳
+baker|パンやさん|🥖
+farmer|のうか|🧑‍🌾
+fisherman|りょうし|🎣
+artist|げいじゅつか|🧑‍🎨
+singer|かしゅ|🎤
+dancer|ダンサー|💃
+actor|はいゆう|🎭
+writer|さっか|✍️
+scientist|かがくしゃ|🧑‍🔬
+driver|うんてんしゅ|
+carpenter|だいく|
+player|せんしゅ|
+coach|コーチ|
+cashier|レジがかり|
+#いろ・かたち|🎨
+color|いろ|🎨
+red|あか|🔴
+blue|あお|🔵
+yellow|き|🟡
+green|みどり|🟢
+orange|オレンジ|🟠
+purple|むらさき|🟣
+pink|ピンク|
+brown|ちゃいろ|🟤
+black|くろ|⚫
+white|しろ|⚪
+gray|はいいろ|
+gold|きん|
+silver|ぎん|
+shape|かたち|
+circle|まる|⭕
+square|しかく|🟦
+triangle|さんかく|🔺
+rectangle|ながしかく|
+star|ほし|⭐
+diamond|ひしがた|🔷
+line|せん|
+#かず|🔢
+zero|ゼロ|0️⃣
+one|1（いち）|1️⃣
+two|2（に）|2️⃣
+three|3（さん）|3️⃣
+four|4（よん）|4️⃣
+five|5（ご）|5️⃣
+six|6（ろく）|6️⃣
+seven|7（なな）|7️⃣
+eight|8（はち）|8️⃣
+nine|9（きゅう）|9️⃣
+ten|10（じゅう）|🔟
+eleven|11（じゅういち）|
+twelve|12（じゅうに）|
+thirteen|13（じゅうさん）|
+fourteen|14（じゅうよん）|
+fifteen|15（じゅうご）|
+sixteen|16（じゅうろく）|
+seventeen|17（じゅうなな）|
+eighteen|18（じゅうはち）|
+nineteen|19（じゅうきゅう）|
+twenty|20（にじゅう）|
+thirty|30（さんじゅう）|
+forty|40（よんじゅう）|
+fifty|50（ごじゅう）|
+sixty|60（ろくじゅう）|
+seventy|70（ななじゅう）|
+eighty|80（はちじゅう）|
+ninety|90（きゅうじゅう）|
+hundred|100（ひゃく）|💯
+#じかん・カレンダー|⏰
+time|じかん|⏰
+clock|とけい|🕐
+wristwatch|うでどけい|⌚
+hour|1じかん|
+minute|ふん|
+second|びょう|
+morning|あさ|🌅
+afternoon|ごご|
+evening|ゆうがた|🌆
+night|よる|🌙
+today|きょう|
+tomorrow|あした|
+yesterday|きのう|
+week|しゅう|
+weekend|しゅうまつ|
+Sunday|にちようび|
+Monday|げつようび|
+Tuesday|かようび|
+Wednesday|すいようび|
+Thursday|もくようび|
+Friday|きんようび|
+Saturday|どようび|
+January|1がつ|
+February|2がつ|
+March|3がつ|
+April|4がつ|
+May|5がつ|
+June|6がつ|
+July|7がつ|
+August|8がつ|
+September|9がつ|
+October|10がつ|
+November|11がつ|
+December|12がつ|
+spring|はる|🌸
+summer|なつ|🌻
+autumn|あき|🍂
+winter|ふゆ|⛄
+birthday|たんじょうび|🎂
+#がっこう|🏫
+school|がっこう|🏫
+classroom|きょうしつ|
+desk|つくえ|
+chair|いす|🪑
+blackboard|こくばん|
+book|ほん|📖
+textbook|きょうかしょ|📚
+notebook|ノート|📓
+pencil|えんぴつ|✏️
+pen|ペン|🖊️
+eraser|けしゴム|
+ruler|じょうぎ|📏
+scissors|はさみ|✂️
+glue|のり|
+crayon|クレヨン|🖍️
+paper|かみ|📄
+schoolbag|ランドセル|🎒
+bell|ベル|🔔
+test|テスト|📝
+homework|しゅくだい|
+lesson|じゅぎょう|
+class|クラス|
+library|としょかん|
+playground|うんどうじょう|
+uniform|せいふく|
+math|さんすう|🔢
+science|りか|🔬
+music|おんがく|🎵
+art|ずこう|🎨
+English|えいご|🔤
+calendar|カレンダー|📅
+dictionary|じしょ|📖
+map|ちず|🗺️
+computer|コンピューター|💻
+question|もんだい|❓
+answer|こたえ|✅
+word|たんご|
+alphabet|アルファベット|🔤
+#スポーツ|⚽
+sport|スポーツ|🏅
+soccer|サッカー|⚽
+baseball|やきゅう|⚾
+basketball|バスケットボール|🏀
+volleyball|バレーボール|🏐
+tennis|テニス|🎾
+table tennis|たっきゅう|🏓
+badminton|バドミントン|🏸
+golf|ゴルフ|⛳
+swimming|すいえい|🏊
+skiing|スキー|⛷️
+skating|スケート|⛸️
+judo|じゅうどう|🥋
+gymnastics|たいそう|🤸
+marathon|マラソン|🏃
+race|きょうそう|🏁
+team|チーム|
+ball|ボール|⚽
+goal|ゴール|🥅
+medal|メダル|🏅
+trophy|トロフィー|🏆
+jump rope|なわとび|
+#あそび・おんがく|🎮
+game|ゲーム|🎮
+toy|おもちゃ|🧸
+doll|にんぎょう|
+puzzle|パズル|🧩
+cards|トランプ|🃏
+dice|さいころ|🎲
+robot|ロボット|🤖
+balloon|ふうせん|🎈
+swing|ブランコ|
+slide|すべりだい|
+hide-and-seek|かくれんぼ|
+picnic|ピクニック|🧺
+camping|キャンプ|⛺
+fishing|つり|🎣
+piano|ピアノ|🎹
+guitar|ギター|🎸
+drum|たいこ|🥁
+violin|バイオリン|🎻
+trumpet|トランペット|🎺
+song|うた|🎤
+movie|えいが|🎬
+party|パーティー|🎉
+fireworks|はなび|🎆
+present|プレゼント|🎁
+magic|まほう|🪄
+#しぜん・てんき|🌈
+nature|しぜん|🌿
+sun|たいよう|☀️
+moon|つき|🌙
+sky|そら|
+cloud|くも|☁️
+rain|あめ|🌧️
+snow|ゆき|❄️
+wind|かぜ|🌬️
+storm|あらし|⛈️
+thunder|かみなり|⚡
+rainbow|にじ|🌈
+fog|きり|🌫️
+weather|てんき|⛅
+sunny|はれ|☀️
+cloudy|くもり|
+mountain|やま|⛰️
+river|かわ|
+lake|みずうみ|
+sea|うみ|🌊
+beach|ビーチ|🏖️
+island|しま|🏝️
+forest|もり|🌲
+tree|き|🌳
+flower|はな|🌸
+grass|くさ|🌱
+leaf|はっぱ|🍃
+rose|ばら|🌹
+sunflower|ひまわり|🌻
+seed|たね|
+stone|いし|🪨
+sand|すな|
+earth|ちきゅう|🌍
+space|うちゅう|🌌
+planet|わくせい|🪐
+volcano|かざん|🌋
+desert|さばく|🏜️
+wave|なみ|
+fire|ひ|🔥
+ice|こおり|🧊
+#のりもの・まち|🚗
+car|くるま|🚗
+bus|バス|🚌
+train|でんしゃ|🚆
+subway|ちかてつ|🚇
+taxi|タクシー|🚕
+truck|トラック|🚚
+bicycle|じてんしゃ|🚲
+motorcycle|オートバイ|🏍️
+airplane|ひこうき|✈️
+helicopter|ヘリコプター|🚁
+rocket|ロケット|🚀
+ship|ふね|🚢
+boat|ボート|⛵
+ambulance|きゅうきゅうしゃ|🚑
+fire truck|しょうぼうしゃ|🚒
+police car|パトカー|🚓
+tractor|トラクター|🚜
+station|えき|🚉
+airport|くうこう|
+road|みち|🛣️
+bridge|はし|🌉
+traffic light|しんごう|🚦
+town|まち|🏘️
+city|とし|🏙️
+park|こうえん|🏞️
+shop|みせ|🏪
+supermarket|スーパー|
+restaurant|レストラン|🍴
+hospital|びょういん|🏥
+post office|ゆうびんきょく|🏤
+bank|ぎんこう|🏦
+shrine|じんじゃ|⛩️
+castle|おしろ|🏯
+tower|タワー|🗼
+hotel|ホテル|🏨
+museum|はくぶつかん|
+zoo|どうぶつえん|
+factory|こうじょう|🏭
+building|たてもの|🏢
+#いえ・みのまわり|🏠
+house|いえ|🏠
+home|うち|
+room|へや|
+door|ドア|🚪
+window|まど|
+wall|かべ|
+floor|ゆか|
+stairs|かいだん|
+garden|にわ|
+kitchen|だいどころ|
+bedroom|しんしつ|🛏️
+bathroom|おふろ|🛁
+toilet|トイレ|🚽
+table|テーブル|
+sofa|ソファ|🛋️
+bed|ベッド|🛏️
+lamp|でんき|💡
+TV|テレビ|📺
+radio|ラジオ|📻
+telephone|でんわ|☎️
+smartphone|スマホ|📱
+camera|カメラ|📷
+mirror|かがみ|
+key|かぎ|🔑
+umbrella|かさ|☂️
+towel|タオル|
+soap|せっけん|🧼
+broom|ほうき|🧹
+trash can|ごみばこ|🗑️
+box|はこ|📦
+cup|コップ|🥤
+plate|おさら|🍽️
+bowl|おわん|🥣
+spoon|スプーン|🥄
+fork|フォーク|🍴
+knife|ナイフ|🔪
+chopsticks|おはし|
+pot|なべ|🍲
+refrigerator|れいぞうこ|
+#ふく・もちもの|👕
+clothes|ふく|👕
+shirt|シャツ|👔
+T-shirt|Tシャツ|👕
+dress|ワンピース|👗
+skirt|スカート|
+pants|ズボン|👖
+shorts|はんズボン|🩳
+jacket|うわぎ|🧥
+coat|コート|
+sweater|セーター|
+hat|ぼうし|👒
+cap|キャップ|🧢
+scarf|マフラー|🧣
+gloves|てぶくろ|🧤
+socks|くつした|🧦
+shoes|くつ|👟
+boots|ブーツ|👢
+sandals|サンダル|🩴
+pajamas|パジャマ|
+glasses|めがね|👓
+ring|ゆびわ|💍
+wallet|さいふ|👛
+pocket|ポケット|
+button|ボタン|
+#どうさ|🏃
+go|いく|
+come|くる|
+eat|たべる|🍽️
+drink|のむ|🥤
+sleep|ねる|😴
+wake up|おきる|⏰
+walk|あるく|🚶
+run|はしる|🏃
+jump|とぶ（ジャンプ）|
+swim|およぐ|🏊
+fly|そらを とぶ|🕊️
+sit|すわる|
+stand|たつ|
+open|あける|
+close|しめる|
+see|みる|👀
+watch|じっと みる|📺
+listen|きく|👂
+speak|はなす|🗣️
+say|いう|💬
+read|よむ|📖
+write|かく|✍️
+draw|えをかく|✏️
+paint|えのぐで ぬる|🖌️
+sing|うたう|🎤
+dance|おどる|💃
+play|あそぶ|
+study|べんきょうする|📚
+teach|おしえる|
+think|かんがえる|🤔
+know|しっている|
+understand|わかる|
+remember|おぼえている|
+forget|わすれる|
+ask|たずねる|
+help|たすける|🤝
+give|あげる|🎁
+take|とる|
+make|つくる|🛠️
+bake|やく|🥖
+wash|あらう|🧼
+clean|そうじする|🧹
+use|つかう|
+buy|かう|🛍️
+sell|うる|
+want|ほしい|
+like|すき|❤️
+love|だいすき|💕
+laugh|わらう|😂
+cry|なく|😭
+smile|ほほえむ|😊
+start|はじめる|
+stop|とまる|🛑
+wait|まつ|
+meet|あう|
+enjoy|たのしむ|
+win|かつ|🏆
+lose|まける|
+throw|なげる|
+kick|ける|
+cut|きる|✂️
+climb|のぼる|🧗
+ride|のる|
+#ようす|✨
+big|おおきい|🐘
+small|ちいさい|🐜
+long|ながい|
+short|みじかい|
+tall|せがたかい|🦒
+high|たかい|
+low|ひくい|
+wide|ひろい|
+heavy|おもい|🏋️
+light|かるい|🪶
+fast|はやい|⚡
+slow|おそい|🐌
+new|あたらしい|✨
+old|ふるい|
+young|わかい|
+hot|あつい|🥵
+cold|つめたい・さむい|🥶
+warm|あたたかい|
+cool|すずしい|
+wet|ぬれた|
+dry|かわいた|
+dirty|よごれた|
+good|よい|👍
+bad|わるい|👎
+nice|すてきな|
+great|すごい|
+beautiful|うつくしい|
+cute|かわいい|🥰
+kind|しんせつな|
+strong|つよい|💪
+weak|よわい|
+easy|かんたん|
+difficult|むずかしい|
+hard|かたい|
+soft|やわらかい|
+sweet|あまい|🍬
+sour|すっぱい|🍋
+bitter|にがい|
+spicy|からい|🌶️
+delicious|おいしい|😋
+hungry|おなかがすいた|
+thirsty|のどがかわいた|
+quiet|しずかな|
+noisy|うるさい|
+bright|あかるい|
+dark|くらい|
+same|おなじ|
+different|ちがう|
+special|とくべつな|
+busy|いそがしい|
+dangerous|あぶない|⚠️
+funny|おもしろい|🤣
+#きもち|😊
+happy|うれしい|😊
+sad|かなしい|😢
+angry|おこっている|😠
+tired|つかれた|😪
+sleepy|ねむい|😴
+excited|わくわくする|🤩
+scared|こわがっている|😨
+surprised|びっくりした|😲
+worried|しんぱいな|😟
+shy|はずかしがりや|😳
+lonely|さびしい|
+proud|ほこらしい|
+fine|げんき|🙂
+sick|びょうき|🤒
+brave|ゆうきがある|🦸
+smart|あたまがいい|🧠
+#ほうこう・いち|🧭
+up|うえへ|⬆️
+down|したへ|⬇️
+left|ひだり|⬅️
+right|みぎ|➡️
+front|まえ|
+behind|うしろ|
+top|いちばん うえ|
+bottom|いちばん した|
+middle|まんなか|
+side|よこ|
+inside|なか|
+outside|そと|
+near|ちかい|
+far|とおい|
+here|ここ|📍
+there|そこ|
+north|きた|
+south|みなみ|
+east|ひがし|
+west|にし|
+under|したに|
+above|うえに|
+between|あいだに|
+next to|となり|
+#くに・せかい|🌏
+country|くに|🌏
+world|せかい|🌍
+Japan|にほん|🇯🇵
+America|アメリカ|🇺🇸
+China|ちゅうごく|🇨🇳
+Korea|かんこく|🇰🇷
+India|インド|🇮🇳
+Australia|オーストラリア|🇦🇺
+Canada|カナダ|🇨🇦
+Brazil|ブラジル|🇧🇷
+France|フランス|🇫🇷
+Italy|イタリア|🇮🇹
+Germany|ドイツ|🇩🇪
+England|イギリス|🇬🇧
+Egypt|エジプト|🇪🇬
+Thailand|タイ|🇹🇭
+#あいさつ・ことば|👋
+hello|こんにちは|👋
+goodbye|さようなら|
+thank you|ありがとう|🙏
+please|おねがいします|
+yes|はい|⭕
+no|いいえ|❌
+good morning|おはよう|🌅
+good night|おやすみ|🌙
+sorry|ごめんなさい|
+excuse me|すみません|
+welcome|ようこそ|
+congratulations|おめでとう|🎉
+see you|またね|
+wow|わあ|
+who|だれ|❓
+what|なに|❓
+where|どこ|❓
+when|いつ|❓
+why|なぜ|❓
+how|どうやって|❓
+I|わたし|
+you|あなた|
+he|かれ|
+she|かのじょ|
+we|わたしたち|
+they|かれら|
+this|これ|
+that|あれ|
+`;
+const GENRES=[];
+RAW.split('\n').forEach(line=>{
+  line=line.trim(); if(!line) return;
+  if(line[0]==='#'){const p=line.slice(1).split('|');GENRES.push({name:p[0],emoji:p[1],words:[]});}
+  else{const p=line.split('|');GENRES[GENRES.length-1].words.push({w:p[0],j:p[1],e:p[2]||''});}
+});
+const ALL=GENRES.flatMap(g=>g.words);
+const app=document.getElementById('app');
+
+/* ---- 設定・きろく ---- */
+let S={slow:false,auto:true,hide:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('eitango_set')||'{}'));}catch(e){}
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem('eitango_known')||'[]'));}catch(e){}
+function save(){try{localStorage.setItem('eitango_set',JSON.stringify(S));localStorage.setItem('eitango_known',JSON.stringify([...known]));}catch(e){}}
+let redraw=()=>home();
+function tog(k){S[k]=!S[k];save();redraw();}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---- 読み上げ ---- */
+let voice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices();
+  voice=vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US';if(voice)u.voice=voice;
+  u.rate=S.slow?0.6:0.85;
+  speechSynthesis.speak(u);
+}
+const sayQ=()=>say(cur.q[cur.i].w);
+const sayCur=()=>say(cur.list[cur.i].w);
+function sayIdx(i){say(cur.miss[i].w);}
+
+/* ---- 共通 ---- */
+let cur={g:-1,list:[],q:[],i:0,score:0,miss:[],kind:'',ans:false,rev:false,hint:0,ch:[]};
+const words=gi=>gi<0?ALL:GENRES[gi].words;
+const gname=gi=>gi<0?'ぜんぶ ミックス':GENRES[gi].name;
+const gemoji=gi=>gi<0?'🌈':GENRES[gi].emoji;
+const bar=()=>`<div class="bar"><button class="sw ${S.slow?'on':''}" onclick="tog('slow')">🐢 ゆっくり よみあげ</button><button class="sw ${S.auto?'on':''}" onclick="tog('auto')">🔊 じどうで よむ</button></div>`;
+
+/* ---- ホーム ---- */
+function home(){
+  redraw=home;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  const tiles=GENRES.map((g,i)=>{
+    const k=g.words.filter(x=>known.has(x.w)).length;
+    return `<button class="tile" onclick="menu(${i})"><span class="te">${g.emoji}</span><span class="tn">${g.name}</span><span class="tc">おぼえた ${k} / ${g.words.length}</span></button>`;
+  }).join('');
+  const kAll=ALL.filter(x=>known.has(x.w)).length;
+  app.innerHTML=`<header><h1>🔤 えいたんご たんけん</h1><p>みみで きいて おぼえよう！</p><p>ぜんぶで ${ALL.length}ご ／ おぼえた ${kAll}ご</p></header>${bar()}
+  <div class="grid">${tiles}<button class="tile mix" onclick="menu(-1)"><span class="te">🌈</span><span class="tn">ぜんぶ ミックス（${ALL.length}ご）</span></button></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---- モードえらび ---- */
+function menu(gi){
+  redraw=()=>menu(gi);cur.g=gi;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  app.innerHTML=`<button class="back" onclick="home()">← もどる</button>
+  <header><h1>${gemoji(gi)} ${gname(gi)}</h1><p>${words(gi).length}ご</p></header>${bar()}
+  <div class="modes">
+  <button class="mode m1" onclick="startCard()"><b>🃏 たんごカード</b><small>きいて、みて、おぼえよう</small></button>
+  <button class="mode m2" onclick="startQuiz('ear')"><b>👂 みみクイズ</b><small>きこえた ことばの いみを えらぼう</small></button>
+  <button class="mode m3" onclick="startQuiz('eye')"><b>👀 もじクイズ</b><small>えいごを よんで いみを えらぼう</small></button>
+  <button class="mode m4" onclick="startSpell()"><b>⌨️ スペルれんしゅう</b><small>きいて、えいごを うってみよう</small></button>
+  </div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---- たんごカード ---- */
+function startCard(){cur.list=words(cur.g);cur.i=0;cur.rev=false;card();}
+function card(){
+  redraw=()=>card();
+  const w=cur.list[cur.i];const hidden=S.hide&&!cur.rev;
+  app.innerHTML=`<div class="top"><button class="back" onclick="menu(${cur.g})">← メニュー</button><span class="cnt">${cur.i+1} / ${cur.list.length}</span></div>
+  <div class="card" onclick="sayCur()"><div class="big">${w.e||'📝'}</div>
+  <div class="en">${hidden?'？？？':w.w}</div><div class="ja">${hidden?'':w.j}</div></div>
+  <div class="row"><button class="speaker small" onclick="sayCur()">🔊</button></div>
+  <div class="row"><button class="b2" onclick="go(-1)">◀ まえ</button><button class="b1" onclick="go(1)">つぎ ▶</button></div>
+  <div class="row"><button class="b3 ${known.has(w.w)?'':'off'}" onclick="toggleKnown()">${known.has(w.w)?'✅ おぼえた！':'☑️ おぼえた？'}</button>
+  ${hidden?'<button class="b2" onclick="reveal()">👁 もじを みる</button>':''}
+  <button class="b2" onclick="tog(\'hide\')">${S.hide?'もじを かくす：ON':'もじを かくす：OFF'}</button>
+  <button class="b2" onclick="shuf()">🔀 まぜる</button></div>`;
+  if(S.auto)setTimeout(sayCur,120);
+}
+function go(d){const n=cur.list.length;cur.i=(cur.i+d+n)%n;cur.rev=false;card();}
+function reveal(){cur.rev=true;card();}
+function shuf(){cur.list=shuffle(cur.list);cur.i=0;cur.rev=false;card();}
+function toggleKnown(){const w=cur.list[cur.i].w;known.has(w)?known.delete(w):known.add(w);save();
+  const was=S.auto;S.auto=false;card();S.auto=was;}
+
+/* ---- クイズ ---- */
+function startQuiz(mode){cur.kind=mode;cur.q=shuffle(words(cur.g)).slice(0,10);runQuiz();}
+function runQuiz(){cur.i=0;cur.score=0;cur.miss=[];quizQ();}
+function quizQ(){
+  redraw=()=>menu(cur.g);
+  const w=cur.q[cur.i];
+  let d=shuffle(words(cur.g).filter(x=>x.j!==w.j)).slice(0,3);
+  if(d.length<3)d=d.concat(shuffle(ALL.filter(x=>x.j!==w.j&&!d.includes(x))).slice(0,3-d.length));
+  cur.ch=shuffle([w,...d]);cur.ans=false;
+  const ear=cur.kind==='ear';
+  app.innerHTML=`<div class="top"><button class="back" onclick="menu(${cur.g})">← やめる</button><span class="cnt">${cur.i+1} / ${cur.q.length}</span></div>
+  <div class="prog"><i style="width:${cur.i/cur.q.length*100}%"></i></div>
+  ${ear?`<p class="q">👂 きこえた ことばは どれ？</p><button class="speaker" onclick="sayQ()">🔊</button>`
+       :`<p class="q">👀 この えいごの いみは どれ？</p><div class="en" style="text-align:center">${w.w}</div><button class="speaker small" onclick="sayQ()">🔊</button>`}
+  <div class="choices">${cur.ch.map((c,k)=>`<button class="ch" onclick="pick(${k})">${c.e} ${c.j}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div><div class="row" id="nx"></div>`;
+  if(ear||S.auto)setTimeout(sayQ,150);
+}
+function pick(k){
+  if(cur.ans)return;cur.ans=true;
+  const w=cur.q[cur.i];const ok=cur.ch[k]===w;
+  const btns=document.querySelectorAll('.ch');
+  btns.forEach((b,i)=>{if(cur.ch[i]===w)b.classList.add('ok');});
+  if(ok)cur.score++;else{btns[k].classList.add('ng');cur.miss.push(w);}
+  document.getElementById('fb').innerHTML=(ok?'⭕ せいかい！ ':'❌ ざんねん… ')+`<span style="color:#4f8cff">${w.w}</span>`;
+  const last=cur.i+1>=cur.q.length;
+  document.getElementById('nx').innerHTML=`<button class="b1" onclick="${last?'finish()':'nextQ()'}">${last?'けっかを みる':'つぎへ ▶'}</button>`;
+  say(w.w);
+}
+function nextQ(){cur.i++;quizQ();}
+
+/* ---- スペルれんしゅう ---- */
+function startSpell(){cur.kind='spell';cur.q=shuffle(words(cur.g)).slice(0,10);runSpell();}
+function runSpell(){cur.i=0;cur.score=0;cur.miss=[];spellQ();}
+function patHtml(){
+  const w=cur.q[cur.i].w;
+  return [...w].map((c,k)=>c===' '?'<span class="sp"></span>':(k<cur.hint?c:'＿')).join(' ');
+}
+function spellQ(){
+  redraw=()=>menu(cur.g);
+  const w=cur.q[cur.i];cur.hint=0;cur.ans=false;
+  app.innerHTML=`<div class="top"><button class="back" onclick="menu(${cur.g})">← やめる</button><span class="cnt">${cur.i+1} / ${cur.q.length}</span></div>
+  <div class="prog"><i style="width:${cur.i/cur.q.length*100}%"></i></div>
+  <p class="q">👂 きいて、えいごを うってみよう</p>
+  <div style="text-align:center"><div class="big" style="font-size:80px">${w.e||'📝'}</div><div class="ja">${w.j}</div></div>
+  <button class="speaker small" onclick="sayQ()">🔊</button>
+  <div class="pat" id="pat">${patHtml()}</div>
+  <input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ここに うつ">
+  <div class="row"><button class="b2" onclick="hint()">💡 ヒント</button><button class="b1" onclick="checkSpell()">こたえあわせ</button></div>
+  <div class="fb" id="fb"></div><div class="row" id="nx"></div>`;
+  document.getElementById('inp').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){cur.ans?(cur.i+1>=cur.q.length?finish():nextS()):checkSpell();}
+  });
+  setTimeout(()=>{if(S.auto)say(w.w);document.getElementById('inp').focus();},150);
+}
+function hint(){
+  if(cur.ans)return;
+  const n=cur.q[cur.i].w.length;
+  if(cur.hint<n)cur.hint++;
+  document.getElementById('pat').innerHTML=patHtml();
+  const inp=document.getElementById('inp');if(inp)inp.focus();
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function checkSpell(){
+  if(cur.ans)return;
+  const inp=document.getElementById('inp');
+  if(!inp.value.trim()){inp.focus();return;}
+  cur.ans=true;inp.disabled=true;
+  const w=cur.q[cur.i];
+  const ok=norm(inp.value)===norm(w.w);
+  if(ok){cur.score++;known.add(w.w);save();}else cur.miss.push(w);
+  document.getElementById('pat').innerHTML=[...w.w].join(' ');
+  document.getElementById('fb').innerHTML=ok?'⭕ すごい！ せいかい！':`❌ ざんねん… せいかいは <span style="color:#4f8cff">${w.w}</span>`;
+  const last=cur.i+1>=cur.q.length;
+  document.getElementById('nx').innerHTML=`<button class="b1" onclick="${last?'finish()':'nextS()'}">${last?'けっかを みる':'つぎへ ▶'}</button>`;
+  say(w.w);
+}
+function nextS(){cur.i++;spellQ();}
+
+/* ---- けっか ---- */
+function finish(){
+  redraw=()=>menu(cur.g);
+  const n=cur.q.length;const r=cur.score/n;
+  const msg=r===1?'ぜんぶ せいかい！ てんさい！🎉':r>=0.7?'すごい！ よくできました！👏':r>=0.4?'いい ちょうし！ もういちど やってみよう！':'だいじょうぶ！ きいて れんしゅうしよう！💪';
+  const missHtml=cur.miss.length?`<p>まちがえた ことば（タップで きける）</p><div class="miss">${cur.miss.map((m,i)=>`<button onclick="sayIdx(${i})">🔊 ${m.w}<br><small>${m.j}</small></button>`).join('')}</div>`:'';
+  const again=cur.kind==='spell'?'runSpellNew()':'runQuizNew()';
+  const retry=cur.kind==='spell'?'retrySpell()':'retryQuiz()';
+  app.innerHTML=`<div class="res"><div class="score">${cur.score} / ${n}</div><p>${msg}</p>${missHtml}
+  <div class="row"><button class="b1" onclick="${again}">🔁 あたらしい もんだい</button>
+  ${cur.miss.length?`<button class="b2" onclick="${retry}">まちがえた ものだけ</button>`:''}
+  <button class="b2" onclick="menu(${cur.g})">メニューへ</button></div></div>`;
+  window.scrollTo(0,0);
+}
+function runQuizNew(){cur.q=shuffle(words(cur.g)).slice(0,10);runQuiz();}
+function runSpellNew(){cur.q=shuffle(words(cur.g)).slice(0,10);runSpell();}
+function retryQuiz(){cur.q=shuffle(cur.miss);runQuiz();}
+function retrySpell(){cur.q=shuffle(cur.miss);runSpell();}
+
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('.card')&&!document.getElementById('inp')){
+    if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key===' '){e.preventDefault();sayCur();}
+  }
+});
+home();
+</script>
+</body>
+</html>
