@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4f8cff">
-<title>えいたんご たんけん</title>
+<title>英単語探検</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",system-ui,sans-serif;background:linear-gradient(160deg,#eaf3ff,#fff4e6);color:#2b3a55;min-height:100vh}
@@ -66,54 +66,54 @@ input[type=text]:focus{border-color:#4f8cff}
 <div id="app"></div>
 <script>
 const RAW=`
-#どうぶつ|🐶
-dog|いぬ|🐶
+#動物|🐶
+dog|犬|🐶
 cat|ねこ|🐱
 rabbit|うさぎ|🐰
 mouse|ねずみ|🐭
 hamster|ハムスター|🐹
-bear|くま|🐻
+bear|熊|🐻
 panda|パンダ|🐼
 koala|コアラ|🐨
-tiger|とら|🐯
+tiger|虎|🐯
 lion|ライオン|🦁
-cow|うし|🐮
-pig|ぶた|🐷
-horse|うま|🐴
-sheep|ひつじ|🐑
+cow|牛|🐮
+pig|豚|🐷
+horse|馬|🐴
+sheep|羊|🐑
 goat|やぎ|🐐
 monkey|さる|🐵
 gorilla|ゴリラ|🦍
-elephant|ぞう|🐘
+elephant|象|🐘
 giraffe|キリン|🦒
 zebra|しまうま|🦓
 hippo|カバ|🦛
 camel|ラクダ|🐫
-deer|しか|🦌
+deer|鹿|🦌
 fox|きつね|🦊
 wolf|おおかみ|🐺
 squirrel|りす|🐿️
 kangaroo|カンガルー|🦘
 bat|コウモリ|🦇
 hedgehog|ハリネズミ|🦔
-dinosaur|きょうりゅう|🦖
-dragon|りゅう|🐉
+dinosaur|恐竜|🦖
+dragon|竜|🐉
 unicorn|ユニコーン|🦄
-puppy|こいぬ|🐕
-kitten|こねこ|🐈
+puppy|子犬|🐕
+kitten|子ねこ|🐈
 chick|ひよこ|🐥
 pet|ペット|🐾
 otter|カワウソ|🦦
 boar|いのしし|🐗
-#いきもの（とり・むし・うみ）|🦋
-bird|とり|🐦
+#生き物（鳥・虫・海）|🦋
+bird|鳥|🐦
 eagle|わし|🦅
 owl|ふくろう|🦉
 parrot|オウム|🦜
 penguin|ペンギン|🐧
-swan|はくちょう|🦢
+swan|白鳥|🦢
 duck|あひる|🦆
-chicken|にわとり|🐔
+chicken|鶏|🐔
 flamingo|フラミンゴ|🦩
 peacock|くじゃく|🦚
 dove|はと|🕊️
@@ -127,8 +127,8 @@ mosquito|か|🦟
 cricket|こおろぎ|🦗
 dragonfly|とんぼ|
 beetle|かぶとむし|
-insect|こんちゅう|🐛
-fish|さかな|🐟
+insect|昆虫|🐛
+fish|魚|🐟
 shark|サメ|🦈
 whale|くじら|🐳
 dolphin|イルカ|🐬
@@ -136,17 +136,17 @@ octopus|たこ|🐙
 squid|いか|🦑
 crab|かに|🦀
 shrimp|えび|🦐
-turtle|かめ|🐢
+turtle|亀|🐢
 frog|かえる|🐸
 snake|へび|🐍
 crocodile|ワニ|🐊
 seal|アザラシ|🦭
-goldfish|きんぎょ|🐠
-shell|かいがら|🐚
-#たべもの|🍙
-rice|ごはん|🍚
+goldfish|金魚|🐠
+shell|貝殻|🐚
+#食べ物|🍙
+rice|ご飯|🍚
 bread|パン|🍞
-noodles|めん|🍜
+noodles|麺|🍜
 spaghetti|スパゲッティ|🍝
 pizza|ピザ|🍕
 hamburger|ハンバーガー|🍔
@@ -154,13 +154,13 @@ hot dog|ホットドッグ|🌭
 sandwich|サンドイッチ|🥪
 French fries|フライドポテト|🍟
 curry|カレー|🍛
-sushi|おすし|🍣
+sushi|お寿司|🍣
 soup|スープ|🍲
 salad|サラダ|🥗
-egg|たまご|🥚
-meat|にく|🍖
-beef|ぎゅうにく|🥩
-fried chicken|からあげ|🍗
+egg|卵|🥚
+meat|肉|🍖
+beef|牛肉|🥩
+fried chicken|唐揚げ|🍗
 bacon|ベーコン|🥓
 ham|ハム|
 sausage|ソーセージ|🌭
@@ -172,24 +172,24 @@ toast|トースト|🍞
 cereal|シリアル|🥣
 rice ball|おにぎり|🍙
 dumpling|ぎょうざ|🥟
-tofu|とうふ|
-breakfast|あさごはん|🍳
-lunch|ひるごはん|🍱
-dinner|ばんごはん|🍽️
+tofu|豆腐|
+breakfast|朝ご飯|🍳
+lunch|昼ご飯|🍱
+dinner|晩ご飯|🍽️
 snack|おやつ|🍪
-meal|しょくじ|🍽️
-food|たべもの|🍴
-salt|しお|🧂
-sugar|さとう|
+meal|食事|🍽️
+food|食べ物|🍴
+salt|塩|🧂
+sugar|砂糖|
 honey|はちみつ|🍯
-#くだもの・やさい|🍎
+#果物・野菜|🍎
 apple|りんご|🍎
 banana|バナナ|🍌
 tangerine|みかん|🍊
 grapes|ぶどう|🍇
 strawberry|いちご|🍓
-peach|もも|🍑
-pear|なし|🍐
+peach|桃|🍑
+pear|梨|🍐
 cherry|さくらんぼ|🍒
 melon|メロン|🍈
 watermelon|すいか|🍉
@@ -198,14 +198,14 @@ pineapple|パイナップル|🍍
 kiwi|キウイ|🥝
 mango|マンゴー|🥭
 coconut|ココナッツ|🥥
-chestnut|くり|🌰
-fruit|くだもの|🍎
-vegetable|やさい|🥦
+chestnut|栗|🌰
+fruit|果物|🍎
+vegetable|野菜|🥦
 tomato|トマト|🍅
 potato|じゃがいも|🥔
 sweet potato|さつまいも|🍠
 carrot|にんじん|🥕
-onion|たまねぎ|🧅
+onion|玉ねぎ|🧅
 cucumber|きゅうり|🥒
 cabbage|キャベツ|🥬
 corn|とうもろこし|🌽
@@ -216,11 +216,11 @@ broccoli|ブロッコリー|🥦
 garlic|にんにく|🧄
 mushroom|きのこ|🍄
 peanut|ピーナッツ|🥜
-#おかし・のみもの|🍰
-water|みず|💧
-milk|ぎゅうにゅう|🥛
+#お菓子・飲み物|🍰
+water|水|💧
+milk|牛乳|🥛
 juice|ジュース|🧃
-tea|おちゃ|🍵
+tea|お茶|🍵
 coffee|コーヒー|☕
 cola|コーラ|🥤
 ice cream|アイスクリーム|🍦
@@ -233,577 +233,577 @@ pudding|プリン|🍮
 popcorn|ポップコーン|🍿
 pie|パイ|🥧
 cupcake|カップケーキ|🧁
-shaved ice|かきごおり|🍧
-#からだ|🧍
-body|からだ|🧍
-head|あたま|
-hair|かみのけ|
-face|かお|🙂
-eye|め|👁️
-ear|みみ|👂
-nose|はな|👃
-mouth|くち|👄
-tooth|は|🦷
-tongue|した|👅
-neck|くび|
-shoulder|かた|
-arm|うで|💪
-elbow|ひじ|
-hand|て|✋
-finger|ゆび|☝️
-thumb|おやゆび|👍
-nail|つめ|💅
-stomach|おなか|
-leg|あし|🦵
-knee|ひざ|
-foot|あし（さきのほう）|🦶
-heart|しんぞう|❤️
-brain|のう|🧠
-bone|ほね|🦴
-skin|はだ|
-#かぞく・ひと|👪
-family|かぞく|👪
-father|おとうさん|👨
-mother|おかあさん|👩
-brother|おにいさん・おとうと|👦
-sister|おねえさん・いもうと|👧
+shaved ice|かき氷|🍧
+#体|🧍
+body|体|🧍
+head|頭|
+hair|髪の毛|
+face|顔|🙂
+eye|目|👁️
+ear|耳|👂
+nose|鼻|👃
+mouth|口|👄
+tooth|歯|🦷
+tongue|舌|👅
+neck|首|
+shoulder|肩|
+arm|腕|💪
+elbow|肘|
+hand|手|✋
+finger|指|☝️
+thumb|親指|👍
+nail|爪|💅
+stomach|お腹|
+leg|足|🦵
+knee|膝|
+foot|足（先のほう）|🦶
+heart|心臓|❤️
+brain|脳|🧠
+bone|骨|🦴
+skin|肌|
+#家族・人|👪
+family|家族|👪
+father|お父さん|👨
+mother|お母さん|👩
+brother|お兄さん・弟|👦
+sister|お姉さん・妹|👧
 grandfather|おじいさん|👴
 grandmother|おばあさん|👵
 uncle|おじさん|
 aunt|おばさん|
-baby|あかちゃん|👶
-boy|おとこのこ|👦
-girl|おんなのこ|👧
-man|おとこのひと|👨
-woman|おんなのひと|👩
-child|こども|🧒
-friend|ともだち|🧑‍🤝‍🧑
+baby|赤ちゃん|👶
+boy|男の子|👦
+girl|女の子|👧
+man|男の人|👨
+woman|女の人|👩
+child|子供|🧒
+friend|友達|🧑‍🤝‍🧑
 classmate|クラスメイト|
-neighbor|ごきんじょさん|
-people|ひとびと|👥
-person|ひと|🧑
-king|おうさま|🤴
-queen|じょおうさま|👸
-princess|おひめさま|
+neighbor|ご近所さん|
+people|人々|👥
+person|人|🧑
+king|王様|🤴
+queen|女王様|👸
+princess|お姫様|
 hero|ヒーロー|🦸
-ghost|おばけ|👻
-#しょくぎょう|🧑‍🏫
-teacher|せんせい|🧑‍🏫
-student|せいと・がくせい|🧑‍🎓
-doctor|いしゃ|🧑‍⚕️
-nurse|かんごし|
-dentist|はいしゃ|
-police officer|おまわりさん|👮
-firefighter|しょうぼうし|🧑‍🚒
+ghost|お化け|👻
+#職業|🧑‍🏫
+teacher|先生|🧑‍🏫
+student|生徒・学生|🧑‍🎓
+doctor|医者|🧑‍⚕️
+nurse|看護師|
+dentist|歯医者|
+police officer|お巡りさん|👮
+firefighter|消防士|🧑‍🚒
 pilot|パイロット|🧑‍✈️
-astronaut|うちゅうひこうし|🧑‍🚀
-cook|りょうりにん|🧑‍🍳
-baker|パンやさん|🥖
-farmer|のうか|🧑‍🌾
-fisherman|りょうし|🎣
-artist|げいじゅつか|🧑‍🎨
-singer|かしゅ|🎤
+astronaut|宇宙飛行士|🧑‍🚀
+cook|料理人|🧑‍🍳
+baker|パン屋さん|🥖
+farmer|農家|🧑‍🌾
+fisherman|漁師|🎣
+artist|芸術家|🧑‍🎨
+singer|歌手|🎤
 dancer|ダンサー|💃
-actor|はいゆう|🎭
-writer|さっか|✍️
-scientist|かがくしゃ|🧑‍🔬
-driver|うんてんしゅ|
-carpenter|だいく|
-player|せんしゅ|
+actor|俳優|🎭
+writer|作家|✍️
+scientist|科学者|🧑‍🔬
+driver|運転手|
+carpenter|大工|
+player|選手|
 coach|コーチ|
-cashier|レジがかり|
-#いろ・かたち|🎨
-color|いろ|🎨
-red|あか|🔴
-blue|あお|🔵
-yellow|き|🟡
-green|みどり|🟢
+cashier|レジ係|
+#色・形|🎨
+color|色|🎨
+red|赤|🔴
+blue|青|🔵
+yellow|黄色|🟡
+green|緑|🟢
 orange|オレンジ|🟠
-purple|むらさき|🟣
+purple|紫|🟣
 pink|ピンク|
-brown|ちゃいろ|🟤
-black|くろ|⚫
-white|しろ|⚪
-gray|はいいろ|
-gold|きん|
-silver|ぎん|
-shape|かたち|
-circle|まる|⭕
-square|しかく|🟦
-triangle|さんかく|🔺
-rectangle|ながしかく|
-star|ほし|⭐
-diamond|ひしがた|🔷
-line|せん|
-#かず|🔢
+brown|茶色|🟤
+black|黒|⚫
+white|白|⚪
+gray|灰色|
+gold|金|
+silver|銀|
+shape|形|
+circle|丸|⭕
+square|四角|🟦
+triangle|三角|🔺
+rectangle|長四角|
+star|星|⭐
+diamond|ひし形|🔷
+line|線|
+#数|🔢
 zero|ゼロ|0️⃣
-one|1（いち）|1️⃣
-two|2（に）|2️⃣
-three|3（さん）|3️⃣
-four|4（よん）|4️⃣
-five|5（ご）|5️⃣
-six|6（ろく）|6️⃣
-seven|7（なな）|7️⃣
-eight|8（はち）|8️⃣
-nine|9（きゅう）|9️⃣
-ten|10（じゅう）|🔟
-eleven|11（じゅういち）|
-twelve|12（じゅうに）|
-thirteen|13（じゅうさん）|
-fourteen|14（じゅうよん）|
-fifteen|15（じゅうご）|
-sixteen|16（じゅうろく）|
-seventeen|17（じゅうなな）|
-eighteen|18（じゅうはち）|
-nineteen|19（じゅうきゅう）|
-twenty|20（にじゅう）|
-thirty|30（さんじゅう）|
-forty|40（よんじゅう）|
-fifty|50（ごじゅう）|
-sixty|60（ろくじゅう）|
-seventy|70（ななじゅう）|
-eighty|80（はちじゅう）|
-ninety|90（きゅうじゅう）|
-hundred|100（ひゃく）|💯
-#じかん・カレンダー|⏰
-time|じかん|⏰
-clock|とけい|🕐
-wristwatch|うでどけい|⌚
-hour|1じかん|
-minute|ふん|
-second|びょう|
-morning|あさ|🌅
-afternoon|ごご|
-evening|ゆうがた|🌆
-night|よる|🌙
-today|きょう|
-tomorrow|あした|
-yesterday|きのう|
-week|しゅう|
-weekend|しゅうまつ|
-Sunday|にちようび|
-Monday|げつようび|
-Tuesday|かようび|
-Wednesday|すいようび|
-Thursday|もくようび|
-Friday|きんようび|
-Saturday|どようび|
-January|1がつ|
-February|2がつ|
-March|3がつ|
-April|4がつ|
-May|5がつ|
-June|6がつ|
-July|7がつ|
-August|8がつ|
-September|9がつ|
-October|10がつ|
-November|11がつ|
-December|12がつ|
-spring|はる|🌸
-summer|なつ|🌻
-autumn|あき|🍂
-winter|ふゆ|⛄
-birthday|たんじょうび|🎂
-#がっこう|🏫
-school|がっこう|🏫
-classroom|きょうしつ|
-desk|つくえ|
-chair|いす|🪑
-blackboard|こくばん|
-book|ほん|📖
-textbook|きょうかしょ|📚
+one|1（一）|1️⃣
+two|2（二）|2️⃣
+three|3（三）|3️⃣
+four|4（四）|4️⃣
+five|5（五）|5️⃣
+six|6（六）|6️⃣
+seven|7（七）|7️⃣
+eight|8（八）|8️⃣
+nine|9（九）|9️⃣
+ten|10（十）|🔟
+eleven|11（十一）|
+twelve|12（十二）|
+thirteen|13（十三）|
+fourteen|14（十四）|
+fifteen|15（十五）|
+sixteen|16（十六）|
+seventeen|17（十七）|
+eighteen|18（十八）|
+nineteen|19（十九）|
+twenty|20（二十）|
+thirty|30（三十）|
+forty|40（四十）|
+fifty|50（五十）|
+sixty|60（六十）|
+seventy|70（七十）|
+eighty|80（八十）|
+ninety|90（九十）|
+hundred|100（百）|💯
+#時間・カレンダー|⏰
+time|時間|⏰
+clock|時計|🕐
+wristwatch|腕時計|⌚
+hour|1時間|
+minute|分|
+second|秒|
+morning|朝|🌅
+afternoon|午後|
+evening|夕方|🌆
+night|夜|🌙
+today|今日|
+tomorrow|明日|
+yesterday|昨日|
+week|週|
+weekend|週末|
+Sunday|日曜日|
+Monday|月曜日|
+Tuesday|火曜日|
+Wednesday|水曜日|
+Thursday|木曜日|
+Friday|金曜日|
+Saturday|土曜日|
+January|1月|
+February|2月|
+March|3月|
+April|4月|
+May|5月|
+June|6月|
+July|7月|
+August|8月|
+September|9月|
+October|10月|
+November|11月|
+December|12月|
+spring|春|🌸
+summer|夏|🌻
+autumn|秋|🍂
+winter|冬|⛄
+birthday|誕生日|🎂
+#学校|🏫
+school|学校|🏫
+classroom|教室|
+desk|机|
+chair|椅子|🪑
+blackboard|黒板|
+book|本|📖
+textbook|教科書|📚
 notebook|ノート|📓
-pencil|えんぴつ|✏️
+pencil|鉛筆|✏️
 pen|ペン|🖊️
-eraser|けしゴム|
-ruler|じょうぎ|📏
+eraser|消しゴム|
+ruler|定規|📏
 scissors|はさみ|✂️
 glue|のり|
 crayon|クレヨン|🖍️
-paper|かみ|📄
+paper|紙|📄
 schoolbag|ランドセル|🎒
 bell|ベル|🔔
 test|テスト|📝
-homework|しゅくだい|
-lesson|じゅぎょう|
+homework|宿題|
+lesson|授業|
 class|クラス|
-library|としょかん|
-playground|うんどうじょう|
-uniform|せいふく|
-math|さんすう|🔢
-science|りか|🔬
-music|おんがく|🎵
-art|ずこう|🎨
-English|えいご|🔤
+library|図書館|
+playground|運動場|
+uniform|制服|
+math|算数|🔢
+science|理科|🔬
+music|音楽|🎵
+art|図工|🎨
+English|英語|🔤
 calendar|カレンダー|📅
-dictionary|じしょ|📖
-map|ちず|🗺️
+dictionary|辞書|📖
+map|地図|🗺️
 computer|コンピューター|💻
-question|もんだい|❓
-answer|こたえ|✅
-word|たんご|
+question|問題|❓
+answer|答え|✅
+word|単語|
 alphabet|アルファベット|🔤
 #スポーツ|⚽
 sport|スポーツ|🏅
 soccer|サッカー|⚽
-baseball|やきゅう|⚾
+baseball|野球|⚾
 basketball|バスケットボール|🏀
 volleyball|バレーボール|🏐
 tennis|テニス|🎾
-table tennis|たっきゅう|🏓
+table tennis|卓球|🏓
 badminton|バドミントン|🏸
 golf|ゴルフ|⛳
-swimming|すいえい|🏊
+swimming|水泳|🏊
 skiing|スキー|⛷️
 skating|スケート|⛸️
-judo|じゅうどう|🥋
-gymnastics|たいそう|🤸
+judo|柔道|🥋
+gymnastics|体操|🤸
 marathon|マラソン|🏃
-race|きょうそう|🏁
+race|競走|🏁
 team|チーム|
 ball|ボール|⚽
 goal|ゴール|🥅
 medal|メダル|🏅
 trophy|トロフィー|🏆
-jump rope|なわとび|
-#あそび・おんがく|🎮
+jump rope|縄跳び|
+#遊び・音楽|🎮
 game|ゲーム|🎮
 toy|おもちゃ|🧸
-doll|にんぎょう|
+doll|人形|
 puzzle|パズル|🧩
 cards|トランプ|🃏
 dice|さいころ|🎲
 robot|ロボット|🤖
-balloon|ふうせん|🎈
+balloon|風船|🎈
 swing|ブランコ|
-slide|すべりだい|
+slide|滑り台|
 hide-and-seek|かくれんぼ|
 picnic|ピクニック|🧺
 camping|キャンプ|⛺
-fishing|つり|🎣
+fishing|釣り|🎣
 piano|ピアノ|🎹
 guitar|ギター|🎸
-drum|たいこ|🥁
+drum|太鼓|🥁
 violin|バイオリン|🎻
 trumpet|トランペット|🎺
-song|うた|🎤
-movie|えいが|🎬
+song|歌|🎤
+movie|映画|🎬
 party|パーティー|🎉
-fireworks|はなび|🎆
+fireworks|花火|🎆
 present|プレゼント|🎁
-magic|まほう|🪄
-#しぜん・てんき|🌈
-nature|しぜん|🌿
-sun|たいよう|☀️
-moon|つき|🌙
-sky|そら|
-cloud|くも|☁️
-rain|あめ|🌧️
-snow|ゆき|❄️
-wind|かぜ|🌬️
-storm|あらし|⛈️
-thunder|かみなり|⚡
-rainbow|にじ|🌈
-fog|きり|🌫️
-weather|てんき|⛅
-sunny|はれ|☀️
-cloudy|くもり|
-mountain|やま|⛰️
-river|かわ|
-lake|みずうみ|
-sea|うみ|🌊
+magic|魔法|🪄
+#自然・天気|🌈
+nature|自然|🌿
+sun|太陽|☀️
+moon|月|🌙
+sky|空|
+cloud|雲|☁️
+rain|雨|🌧️
+snow|雪|❄️
+wind|風|🌬️
+storm|嵐|⛈️
+thunder|雷|⚡
+rainbow|虹|🌈
+fog|霧|🌫️
+weather|天気|⛅
+sunny|晴れ|☀️
+cloudy|曇り|
+mountain|山|⛰️
+river|川|
+lake|湖|
+sea|海|🌊
 beach|ビーチ|🏖️
-island|しま|🏝️
-forest|もり|🌲
-tree|き|🌳
-flower|はな|🌸
-grass|くさ|🌱
-leaf|はっぱ|🍃
+island|島|🏝️
+forest|森|🌲
+tree|木|🌳
+flower|花|🌸
+grass|草|🌱
+leaf|葉っぱ|🍃
 rose|ばら|🌹
 sunflower|ひまわり|🌻
-seed|たね|
-stone|いし|🪨
-sand|すな|
-earth|ちきゅう|🌍
-space|うちゅう|🌌
-planet|わくせい|🪐
-volcano|かざん|🌋
-desert|さばく|🏜️
-wave|なみ|
-fire|ひ|🔥
-ice|こおり|🧊
-#のりもの・まち|🚗
-car|くるま|🚗
+seed|種|
+stone|石|🪨
+sand|砂|
+earth|地球|🌍
+space|宇宙|🌌
+planet|惑星|🪐
+volcano|火山|🌋
+desert|砂漠|🏜️
+wave|波|
+fire|火|🔥
+ice|氷|🧊
+#乗り物・町|🚗
+car|車|🚗
 bus|バス|🚌
-train|でんしゃ|🚆
-subway|ちかてつ|🚇
+train|電車|🚆
+subway|地下鉄|🚇
 taxi|タクシー|🚕
 truck|トラック|🚚
-bicycle|じてんしゃ|🚲
+bicycle|自転車|🚲
 motorcycle|オートバイ|🏍️
-airplane|ひこうき|✈️
+airplane|飛行機|✈️
 helicopter|ヘリコプター|🚁
 rocket|ロケット|🚀
-ship|ふね|🚢
+ship|船|🚢
 boat|ボート|⛵
-ambulance|きゅうきゅうしゃ|🚑
-fire truck|しょうぼうしゃ|🚒
+ambulance|救急車|🚑
+fire truck|消防車|🚒
 police car|パトカー|🚓
 tractor|トラクター|🚜
-station|えき|🚉
-airport|くうこう|
-road|みち|🛣️
-bridge|はし|🌉
-traffic light|しんごう|🚦
-town|まち|🏘️
-city|とし|🏙️
-park|こうえん|🏞️
-shop|みせ|🏪
+station|駅|🚉
+airport|空港|
+road|道|🛣️
+bridge|橋|🌉
+traffic light|信号|🚦
+town|町|🏘️
+city|都市|🏙️
+park|公園|🏞️
+shop|店|🏪
 supermarket|スーパー|
 restaurant|レストラン|🍴
-hospital|びょういん|🏥
-post office|ゆうびんきょく|🏤
-bank|ぎんこう|🏦
-shrine|じんじゃ|⛩️
-castle|おしろ|🏯
+hospital|病院|🏥
+post office|郵便局|🏤
+bank|銀行|🏦
+shrine|神社|⛩️
+castle|お城|🏯
 tower|タワー|🗼
 hotel|ホテル|🏨
-museum|はくぶつかん|
-zoo|どうぶつえん|
-factory|こうじょう|🏭
-building|たてもの|🏢
-#いえ・みのまわり|🏠
-house|いえ|🏠
+museum|博物館|
+zoo|動物園|
+factory|工場|🏭
+building|建物|🏢
+#家・身の回り|🏠
+house|家|🏠
 home|うち|
-room|へや|
+room|部屋|
 door|ドア|🚪
-window|まど|
-wall|かべ|
-floor|ゆか|
-stairs|かいだん|
-garden|にわ|
-kitchen|だいどころ|
-bedroom|しんしつ|🛏️
-bathroom|おふろ|🛁
+window|窓|
+wall|壁|
+floor|床|
+stairs|階段|
+garden|庭|
+kitchen|台所|
+bedroom|寝室|🛏️
+bathroom|お風呂|🛁
 toilet|トイレ|🚽
 table|テーブル|
 sofa|ソファ|🛋️
 bed|ベッド|🛏️
-lamp|でんき|💡
+lamp|電気|💡
 TV|テレビ|📺
 radio|ラジオ|📻
-telephone|でんわ|☎️
+telephone|電話|☎️
 smartphone|スマホ|📱
 camera|カメラ|📷
-mirror|かがみ|
-key|かぎ|🔑
-umbrella|かさ|☂️
+mirror|鏡|
+key|鍵|🔑
+umbrella|傘|☂️
 towel|タオル|
-soap|せっけん|🧼
+soap|石けん|🧼
 broom|ほうき|🧹
-trash can|ごみばこ|🗑️
-box|はこ|📦
+trash can|ごみ箱|🗑️
+box|箱|📦
 cup|コップ|🥤
-plate|おさら|🍽️
+plate|お皿|🍽️
 bowl|おわん|🥣
 spoon|スプーン|🥄
 fork|フォーク|🍴
 knife|ナイフ|🔪
-chopsticks|おはし|
-pot|なべ|🍲
-refrigerator|れいぞうこ|
-#ふく・もちもの|👕
-clothes|ふく|👕
+chopsticks|お箸|
+pot|鍋|🍲
+refrigerator|冷蔵庫|
+#服・持ち物|👕
+clothes|服|👕
 shirt|シャツ|👔
 T-shirt|Tシャツ|👕
 dress|ワンピース|👗
 skirt|スカート|
 pants|ズボン|👖
-shorts|はんズボン|🩳
-jacket|うわぎ|🧥
+shorts|半ズボン|🩳
+jacket|上着|🧥
 coat|コート|
 sweater|セーター|
-hat|ぼうし|👒
+hat|帽子|👒
 cap|キャップ|🧢
 scarf|マフラー|🧣
-gloves|てぶくろ|🧤
-socks|くつした|🧦
-shoes|くつ|👟
+gloves|手袋|🧤
+socks|靴下|🧦
+shoes|靴|👟
 boots|ブーツ|👢
 sandals|サンダル|🩴
 pajamas|パジャマ|
-glasses|めがね|👓
-ring|ゆびわ|💍
-wallet|さいふ|👛
+glasses|眼鏡|👓
+ring|指輪|💍
+wallet|財布|👛
 pocket|ポケット|
 button|ボタン|
-#どうさ|🏃
-go|いく|
-come|くる|
-eat|たべる|🍽️
-drink|のむ|🥤
-sleep|ねる|😴
-wake up|おきる|⏰
-walk|あるく|🚶
-run|はしる|🏃
-jump|とぶ（ジャンプ）|
-swim|およぐ|🏊
-fly|そらを とぶ|🕊️
-sit|すわる|
-stand|たつ|
-open|あける|
-close|しめる|
-see|みる|👀
-watch|じっと みる|📺
-listen|きく|👂
-speak|はなす|🗣️
-say|いう|💬
-read|よむ|📖
-write|かく|✍️
-draw|えをかく|✏️
-paint|えのぐで ぬる|🖌️
-sing|うたう|🎤
-dance|おどる|💃
-play|あそぶ|
-study|べんきょうする|📚
-teach|おしえる|
-think|かんがえる|🤔
-know|しっている|
-understand|わかる|
-remember|おぼえている|
-forget|わすれる|
-ask|たずねる|
-help|たすける|🤝
+#動作|🏃
+go|行く|
+come|来る|
+eat|食べる|🍽️
+drink|飲む|🥤
+sleep|寝る|😴
+wake up|起きる|⏰
+walk|歩く|🚶
+run|走る|🏃
+jump|跳ぶ（ジャンプ）|
+swim|泳ぐ|🏊
+fly|空を飛ぶ|🕊️
+sit|座る|
+stand|立つ|
+open|開ける|
+close|閉める|
+see|見る|👀
+watch|じっと見る|📺
+listen|聞く|👂
+speak|話す|🗣️
+say|言う|💬
+read|読む|📖
+write|書く|✍️
+draw|絵を描く|✏️
+paint|絵の具で塗る|🖌️
+sing|歌う|🎤
+dance|踊る|💃
+play|遊ぶ|
+study|勉強する|📚
+teach|教える|
+think|考える|🤔
+know|知っている|
+understand|分かる|
+remember|覚えている|
+forget|忘れる|
+ask|尋ねる|
+help|助ける|🤝
 give|あげる|🎁
-take|とる|
-make|つくる|🛠️
-bake|やく|🥖
-wash|あらう|🧼
-clean|そうじする|🧹
-use|つかう|
-buy|かう|🛍️
-sell|うる|
-want|ほしい|
-like|すき|❤️
-love|だいすき|💕
-laugh|わらう|😂
-cry|なく|😭
-smile|ほほえむ|😊
-start|はじめる|
-stop|とまる|🛑
-wait|まつ|
-meet|あう|
-enjoy|たのしむ|
-win|かつ|🏆
-lose|まける|
-throw|なげる|
-kick|ける|
-cut|きる|✂️
-climb|のぼる|🧗
-ride|のる|
-#ようす|✨
-big|おおきい|🐘
-small|ちいさい|🐜
-long|ながい|
-short|みじかい|
-tall|せがたかい|🦒
-high|たかい|
-low|ひくい|
-wide|ひろい|
-heavy|おもい|🏋️
-light|かるい|🪶
-fast|はやい|⚡
-slow|おそい|🐌
-new|あたらしい|✨
-old|ふるい|
-young|わかい|
-hot|あつい|🥵
-cold|つめたい・さむい|🥶
-warm|あたたかい|
-cool|すずしい|
+take|取る|
+make|作る|🛠️
+bake|焼く|🥖
+wash|洗う|🧼
+clean|掃除する|🧹
+use|使う|
+buy|買う|🛍️
+sell|売る|
+want|欲しい|
+like|好き|❤️
+love|大好き|💕
+laugh|笑う|😂
+cry|泣く|😭
+smile|微笑む|😊
+start|始める|
+stop|止まる|🛑
+wait|待つ|
+meet|会う|
+enjoy|楽しむ|
+win|勝つ|🏆
+lose|負ける|
+throw|投げる|
+kick|蹴る|
+cut|切る|✂️
+climb|登る|🧗
+ride|乗る|
+#様子|✨
+big|大きい|🐘
+small|小さい|🐜
+long|長い|
+short|短い|
+tall|背が高い|🦒
+high|高い|
+low|低い|
+wide|広い|
+heavy|重い|🏋️
+light|軽い|🪶
+fast|速い|⚡
+slow|遅い|🐌
+new|新しい|✨
+old|古い|
+young|若い|
+hot|暑い|🥵
+cold|冷たい・寒い|🥶
+warm|暖かい|
+cool|涼しい|
 wet|ぬれた|
-dry|かわいた|
-dirty|よごれた|
-good|よい|👍
-bad|わるい|👎
-nice|すてきな|
+dry|乾いた|
+dirty|汚れた|
+good|良い|👍
+bad|悪い|👎
+nice|素敵な|
 great|すごい|
-beautiful|うつくしい|
+beautiful|美しい|
 cute|かわいい|🥰
-kind|しんせつな|
-strong|つよい|💪
-weak|よわい|
-easy|かんたん|
-difficult|むずかしい|
-hard|かたい|
-soft|やわらかい|
-sweet|あまい|🍬
-sour|すっぱい|🍋
-bitter|にがい|
-spicy|からい|🌶️
+kind|親切な|
+strong|強い|💪
+weak|弱い|
+easy|簡単|
+difficult|難しい|
+hard|硬い|
+soft|柔らかい|
+sweet|甘い|🍬
+sour|酸っぱい|🍋
+bitter|苦い|
+spicy|辛い|🌶️
 delicious|おいしい|😋
-hungry|おなかがすいた|
-thirsty|のどがかわいた|
-quiet|しずかな|
+hungry|お腹がすいた|
+thirsty|喉が渇いた|
+quiet|静かな|
 noisy|うるさい|
-bright|あかるい|
-dark|くらい|
-same|おなじ|
-different|ちがう|
-special|とくべつな|
-busy|いそがしい|
-dangerous|あぶない|⚠️
-funny|おもしろい|🤣
-#きもち|😊
+bright|明るい|
+dark|暗い|
+same|同じ|
+different|違う|
+special|特別な|
+busy|忙しい|
+dangerous|危ない|⚠️
+funny|面白い|🤣
+#気持ち|😊
 happy|うれしい|😊
-sad|かなしい|😢
-angry|おこっている|😠
-tired|つかれた|😪
-sleepy|ねむい|😴
+sad|悲しい|😢
+angry|怒っている|😠
+tired|疲れた|😪
+sleepy|眠い|😴
 excited|わくわくする|🤩
-scared|こわがっている|😨
+scared|怖がっている|😨
 surprised|びっくりした|😲
-worried|しんぱいな|😟
-shy|はずかしがりや|😳
-lonely|さびしい|
-proud|ほこらしい|
-fine|げんき|🙂
-sick|びょうき|🤒
-brave|ゆうきがある|🦸
-smart|あたまがいい|🧠
-#ほうこう・いち|🧭
-up|うえへ|⬆️
-down|したへ|⬇️
-left|ひだり|⬅️
-right|みぎ|➡️
-front|まえ|
-behind|うしろ|
-top|いちばん うえ|
-bottom|いちばん した|
-middle|まんなか|
-side|よこ|
-inside|なか|
-outside|そと|
-near|ちかい|
-far|とおい|
+worried|心配な|😟
+shy|恥ずかしがり屋|😳
+lonely|寂しい|
+proud|誇らしい|
+fine|元気|🙂
+sick|病気|🤒
+brave|勇気がある|🦸
+smart|頭がいい|🧠
+#方向・位置|🧭
+up|上へ|⬆️
+down|下へ|⬇️
+left|左|⬅️
+right|右|➡️
+front|前|
+behind|後ろ|
+top|一番上|
+bottom|一番下|
+middle|真ん中|
+side|横|
+inside|中|
+outside|外|
+near|近い|
+far|遠い|
 here|ここ|📍
 there|そこ|
-north|きた|
-south|みなみ|
-east|ひがし|
-west|にし|
-under|したに|
-above|うえに|
-between|あいだに|
-next to|となり|
-#くに・せかい|🌏
-country|くに|🌏
-world|せかい|🌍
-Japan|にほん|🇯🇵
+north|北|
+south|南|
+east|東|
+west|西|
+under|下に|
+above|上に|
+between|間に|
+next to|隣|
+#国・世界|🌏
+country|国|🌏
+world|世界|🌍
+Japan|日本|🇯🇵
 America|アメリカ|🇺🇸
-China|ちゅうごく|🇨🇳
-Korea|かんこく|🇰🇷
+China|中国|🇨🇳
+Korea|韓国|🇰🇷
 India|インド|🇮🇳
 Australia|オーストラリア|🇦🇺
 Canada|カナダ|🇨🇦
@@ -814,33 +814,33 @@ Germany|ドイツ|🇩🇪
 England|イギリス|🇬🇧
 Egypt|エジプト|🇪🇬
 Thailand|タイ|🇹🇭
-#あいさつ・ことば|👋
+#挨拶・言葉|👋
 hello|こんにちは|👋
 goodbye|さようなら|
 thank you|ありがとう|🙏
-please|おねがいします|
+please|お願いします|
 yes|はい|⭕
 no|いいえ|❌
 good morning|おはよう|🌅
-good night|おやすみ|🌙
+good night|お休み|🌙
 sorry|ごめんなさい|
 excuse me|すみません|
 welcome|ようこそ|
 congratulations|おめでとう|🎉
 see you|またね|
 wow|わあ|
-who|だれ|❓
-what|なに|❓
+who|誰|❓
+what|何|❓
 where|どこ|❓
 when|いつ|❓
 why|なぜ|❓
 how|どうやって|❓
-I|わたし|
+I|私|
 you|あなた|
-he|かれ|
-she|かのじょ|
-we|わたしたち|
-they|かれら|
+he|彼|
+she|彼女|
+we|私たち|
+they|彼ら|
 this|これ|
 that|あれ|
 `;
@@ -886,9 +886,9 @@ function sayIdx(i){say(cur.miss[i].w);}
 /* ---- 共通 ---- */
 let cur={g:-1,list:[],q:[],i:0,score:0,miss:[],kind:'',ans:false,rev:false,hint:0,ch:[]};
 const words=gi=>gi<0?ALL:GENRES[gi].words;
-const gname=gi=>gi<0?'ぜんぶ ミックス':GENRES[gi].name;
+const gname=gi=>gi<0?'全部ミックス':GENRES[gi].name;
 const gemoji=gi=>gi<0?'🌈':GENRES[gi].emoji;
-const bar=()=>`<div class="bar"><button class="sw ${S.slow?'on':''}" onclick="tog('slow')">🐢 ゆっくり よみあげ</button><button class="sw ${S.auto?'on':''}" onclick="tog('auto')">🔊 じどうで よむ</button></div>`;
+const bar=()=>`<div class="bar"><button class="sw ${S.slow?'on':''}" onclick="tog('slow')">🐢 ゆっくり読み上げ</button><button class="sw ${S.auto?'on':''}" onclick="tog('auto')">🔊 自動で読む</button></div>`;
 
 /* ---- ホーム ---- */
 function home(){
@@ -896,11 +896,11 @@ function home(){
   if('speechSynthesis' in window)speechSynthesis.cancel();
   const tiles=GENRES.map((g,i)=>{
     const k=g.words.filter(x=>known.has(x.w)).length;
-    return `<button class="tile" onclick="menu(${i})"><span class="te">${g.emoji}</span><span class="tn">${g.name}</span><span class="tc">おぼえた ${k} / ${g.words.length}</span></button>`;
+    return `<button class="tile" onclick="menu(${i})"><span class="te">${g.emoji}</span><span class="tn">${g.name}</span><span class="tc">覚えた ${k} / ${g.words.length}</span></button>`;
   }).join('');
   const kAll=ALL.filter(x=>known.has(x.w)).length;
-  app.innerHTML=`<header><h1>🔤 えいたんご たんけん</h1><p>みみで きいて おぼえよう！</p><p>ぜんぶで ${ALL.length}ご ／ おぼえた ${kAll}ご</p></header>${bar()}
-  <div class="grid">${tiles}<button class="tile mix" onclick="menu(-1)"><span class="te">🌈</span><span class="tn">ぜんぶ ミックス（${ALL.length}ご）</span></button></div>`;
+  app.innerHTML=`<header><h1>🔤 英単語探検</h1><p>耳で聞いて覚えよう！</p><p>全部で ${ALL.length}語 ／ 覚えた ${kAll}語</p></header>${bar()}
+  <div class="grid">${tiles}<button class="tile mix" onclick="menu(-1)"><span class="te">🌈</span><span class="tn">全部ミックス（${ALL.length}語）</span></button></div>`;
   window.scrollTo(0,0);
 }
 
@@ -908,13 +908,13 @@ function home(){
 function menu(gi){
   redraw=()=>menu(gi);cur.g=gi;
   if('speechSynthesis' in window)speechSynthesis.cancel();
-  app.innerHTML=`<button class="back" onclick="home()">← もどる</button>
-  <header><h1>${gemoji(gi)} ${gname(gi)}</h1><p>${words(gi).length}ご</p></header>${bar()}
+  app.innerHTML=`<button class="back" onclick="home()">← 戻る</button>
+  <header><h1>${gemoji(gi)} ${gname(gi)}</h1><p>${words(gi).length}語</p></header>${bar()}
   <div class="modes">
-  <button class="mode m1" onclick="startCard()"><b>🃏 たんごカード</b><small>きいて、みて、おぼえよう</small></button>
-  <button class="mode m2" onclick="startQuiz('ear')"><b>👂 みみクイズ</b><small>きこえた ことばの いみを えらぼう</small></button>
-  <button class="mode m3" onclick="startQuiz('eye')"><b>👀 もじクイズ</b><small>えいごを よんで いみを えらぼう</small></button>
-  <button class="mode m4" onclick="startSpell()"><b>⌨️ スペルれんしゅう</b><small>きいて、えいごを うってみよう</small></button>
+  <button class="mode m1" onclick="startCard()"><b>🃏 単語カード</b><small>聞いて、見て、覚えよう</small></button>
+  <button class="mode m2" onclick="startQuiz('ear')"><b>👂 耳クイズ</b><small>聞こえた言葉の意味を選ぼう</small></button>
+  <button class="mode m3" onclick="startQuiz('eye')"><b>👀 文字クイズ</b><small>英語を読んで意味を選ぼう</small></button>
+  <button class="mode m4" onclick="startSpell()"><b>⌨️ スペル練習</b><small>聞いて、英語を打ってみよう</small></button>
   </div>`;
   window.scrollTo(0,0);
 }
@@ -928,11 +928,11 @@ function card(){
   <div class="card" onclick="sayCur()"><div class="big">${w.e||'📝'}</div>
   <div class="en">${hidden?'？？？':w.w}</div><div class="ja">${hidden?'':w.j}</div></div>
   <div class="row"><button class="speaker small" onclick="sayCur()">🔊</button></div>
-  <div class="row"><button class="b2" onclick="go(-1)">◀ まえ</button><button class="b1" onclick="go(1)">つぎ ▶</button></div>
-  <div class="row"><button class="b3 ${known.has(w.w)?'':'off'}" onclick="toggleKnown()">${known.has(w.w)?'✅ おぼえた！':'☑️ おぼえた？'}</button>
-  ${hidden?'<button class="b2" onclick="reveal()">👁 もじを みる</button>':''}
-  <button class="b2" onclick="tog(\'hide\')">${S.hide?'もじを かくす：ON':'もじを かくす：OFF'}</button>
-  <button class="b2" onclick="shuf()">🔀 まぜる</button></div>`;
+  <div class="row"><button class="b2" onclick="go(-1)">◀ 前</button><button class="b1" onclick="go(1)">次 ▶</button></div>
+  <div class="row"><button class="b3 ${known.has(w.w)?'':'off'}" onclick="toggleKnown()">${known.has(w.w)?'✅ 覚えた！':'☑️ 覚えた？'}</button>
+  ${hidden?'<button class="b2" onclick="reveal()">👁 文字を見る</button>':''}
+  <button class="b2" onclick="tog(\'hide\')">${S.hide?'文字を隠す：ON':'文字を隠す：OFF'}</button>
+  <button class="b2" onclick="shuf()">🔀 混ぜる</button></div>`;
   if(S.auto)setTimeout(sayCur,120);
 }
 function go(d){const n=cur.list.length;cur.i=(cur.i+d+n)%n;cur.rev=false;card();}
@@ -953,8 +953,8 @@ function quizQ(){
   const ear=cur.kind==='ear';
   app.innerHTML=`<div class="top"><button class="back" onclick="menu(${cur.g})">← やめる</button><span class="cnt">${cur.i+1} / ${cur.q.length}</span></div>
   <div class="prog"><i style="width:${cur.i/cur.q.length*100}%"></i></div>
-  ${ear?`<p class="q">👂 きこえた ことばは どれ？</p><button class="speaker" onclick="sayQ()">🔊</button>`
-       :`<p class="q">👀 この えいごの いみは どれ？</p><div class="en" style="text-align:center">${w.w}</div><button class="speaker small" onclick="sayQ()">🔊</button>`}
+  ${ear?`<p class="q">👂 聞こえた言葉はどれ？</p><button class="speaker" onclick="sayQ()">🔊</button>`
+       :`<p class="q">👀 この英語の意味はどれ？</p><div class="en" style="text-align:center">${w.w}</div><button class="speaker small" onclick="sayQ()">🔊</button>`}
   <div class="choices">${cur.ch.map((c,k)=>`<button class="ch" onclick="pick(${k})">${c.e} ${c.j}</button>`).join('')}</div>
   <div class="fb" id="fb"></div><div class="row" id="nx"></div>`;
   if(ear||S.auto)setTimeout(sayQ,150);
@@ -965,9 +965,9 @@ function pick(k){
   const btns=document.querySelectorAll('.ch');
   btns.forEach((b,i)=>{if(cur.ch[i]===w)b.classList.add('ok');});
   if(ok)cur.score++;else{btns[k].classList.add('ng');cur.miss.push(w);}
-  document.getElementById('fb').innerHTML=(ok?'⭕ せいかい！ ':'❌ ざんねん… ')+`<span style="color:#4f8cff">${w.w}</span>`;
+  document.getElementById('fb').innerHTML=(ok?'⭕ 正解！ ':'❌ 残念… ')+`<span style="color:#4f8cff">${w.w}</span>`;
   const last=cur.i+1>=cur.q.length;
-  document.getElementById('nx').innerHTML=`<button class="b1" onclick="${last?'finish()':'nextQ()'}">${last?'けっかを みる':'つぎへ ▶'}</button>`;
+  document.getElementById('nx').innerHTML=`<button class="b1" onclick="${last?'finish()':'nextQ()'}">${last?'結果を見る':'次へ ▶'}</button>`;
   say(w.w);
 }
 function nextQ(){cur.i++;quizQ();}
@@ -984,12 +984,12 @@ function spellQ(){
   const w=cur.q[cur.i];cur.hint=0;cur.ans=false;
   app.innerHTML=`<div class="top"><button class="back" onclick="menu(${cur.g})">← やめる</button><span class="cnt">${cur.i+1} / ${cur.q.length}</span></div>
   <div class="prog"><i style="width:${cur.i/cur.q.length*100}%"></i></div>
-  <p class="q">👂 きいて、えいごを うってみよう</p>
+  <p class="q">👂 聞いて、英語を打ってみよう</p>
   <div style="text-align:center"><div class="big" style="font-size:80px">${w.e||'📝'}</div><div class="ja">${w.j}</div></div>
   <button class="speaker small" onclick="sayQ()">🔊</button>
   <div class="pat" id="pat">${patHtml()}</div>
-  <input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ここに うつ">
-  <div class="row"><button class="b2" onclick="hint()">💡 ヒント</button><button class="b1" onclick="checkSpell()">こたえあわせ</button></div>
+  <input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ここに打つ">
+  <div class="row"><button class="b2" onclick="hint()">💡 ヒント</button><button class="b1" onclick="checkSpell()">答え合わせ</button></div>
   <div class="fb" id="fb"></div><div class="row" id="nx"></div>`;
   document.getElementById('inp').addEventListener('keydown',e=>{
     if(e.key==='Enter'){cur.ans?(cur.i+1>=cur.q.length?finish():nextS()):checkSpell();}
@@ -1013,9 +1013,9 @@ function checkSpell(){
   const ok=norm(inp.value)===norm(w.w);
   if(ok){cur.score++;known.add(w.w);save();}else cur.miss.push(w);
   document.getElementById('pat').innerHTML=[...w.w].join(' ');
-  document.getElementById('fb').innerHTML=ok?'⭕ すごい！ せいかい！':`❌ ざんねん… せいかいは <span style="color:#4f8cff">${w.w}</span>`;
+  document.getElementById('fb').innerHTML=ok?'⭕ すごい！ 正解！':`❌ 残念… 正解は <span style="color:#4f8cff">${w.w}</span>`;
   const last=cur.i+1>=cur.q.length;
-  document.getElementById('nx').innerHTML=`<button class="b1" onclick="${last?'finish()':'nextS()'}">${last?'けっかを みる':'つぎへ ▶'}</button>`;
+  document.getElementById('nx').innerHTML=`<button class="b1" onclick="${last?'finish()':'nextS()'}">${last?'結果を見る':'次へ ▶'}</button>`;
   say(w.w);
 }
 function nextS(){cur.i++;spellQ();}
@@ -1024,13 +1024,13 @@ function nextS(){cur.i++;spellQ();}
 function finish(){
   redraw=()=>menu(cur.g);
   const n=cur.q.length;const r=cur.score/n;
-  const msg=r===1?'ぜんぶ せいかい！ てんさい！🎉':r>=0.7?'すごい！ よくできました！👏':r>=0.4?'いい ちょうし！ もういちど やってみよう！':'だいじょうぶ！ きいて れんしゅうしよう！💪';
-  const missHtml=cur.miss.length?`<p>まちがえた ことば（タップで きける）</p><div class="miss">${cur.miss.map((m,i)=>`<button onclick="sayIdx(${i})">🔊 ${m.w}<br><small>${m.j}</small></button>`).join('')}</div>`:'';
+  const msg=r===1?'全部正解！ 天才！🎉':r>=0.7?'すごい！ よくできました！👏':r>=0.4?'いい調子！ もう一度やってみよう！':'大丈夫！ 聞いて練習しよう！💪';
+  const missHtml=cur.miss.length?`<p>間違えた言葉（タップで聞ける）</p><div class="miss">${cur.miss.map((m,i)=>`<button onclick="sayIdx(${i})">🔊 ${m.w}<br><small>${m.j}</small></button>`).join('')}</div>`:'';
   const again=cur.kind==='spell'?'runSpellNew()':'runQuizNew()';
   const retry=cur.kind==='spell'?'retrySpell()':'retryQuiz()';
   app.innerHTML=`<div class="res"><div class="score">${cur.score} / ${n}</div><p>${msg}</p>${missHtml}
-  <div class="row"><button class="b1" onclick="${again}">🔁 あたらしい もんだい</button>
-  ${cur.miss.length?`<button class="b2" onclick="${retry}">まちがえた ものだけ</button>`:''}
+  <div class="row"><button class="b1" onclick="${again}">🔁 新しい問題</button>
+  ${cur.miss.length?`<button class="b2" onclick="${retry}">間違えたものだけ</button>`:''}
   <button class="b2" onclick="menu(${cur.g})">メニューへ</button></div></div>`;
   window.scrollTo(0,0);
 }
